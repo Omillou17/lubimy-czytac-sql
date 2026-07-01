@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>LubimyCzytać SQL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>LubimyCzytać SQL</h1>
+    <p class="subtitle">Prosta aplikacja REST API + PostgreSQL dla książek i autorów</p>
+
+    <main>
+        <section>
+            <h2>Autorzy</h2>
+
+            <form id="authorForm">
+                <input type="hidden" id="authorId">
+
+                <label>Imię autora</label>
+                <input type="text" id="authorFirstName" placeholder="np. Adam" required>
+
+                <label>Nazwisko autora</label>
+                <input type="text" id="authorLastName" placeholder="np. Mickiewicz" required>
+
+                <label>Kraj</label>
+                <input type="text" id="authorCountry" placeholder="np. Polska">
+
+                <button type="submit">Zapisz autora</button>
+                <button type="button" class="secondary-btn" onclick="clearAuthorForm()">Wyczyść formularz</button>
+            </form>
+
+            <div id="authorsList"></div>
+        </section>
+
+        <section>
+            <h2>Książki</h2>
+
+            <form id="bookForm">
+                <input type="hidden" id="bookId">
+
+                <label>Tytuł książki</label>
+                <input type="text" id="bookTitle" placeholder="np. Pan Tadeusz" required>
+
+                <label>Gatunek</label>
+                <input type="text" id="bookGenre" placeholder="np. Poezja">
+
+                <label>Rok wydania</label>
+                <input type="number" id="bookYear" placeholder="np. 1834">
+
+                <label>Ocena</label>
+                <input type="number" id="bookRating" placeholder="1-10" min="1" max="10">
+
+                <label>Autor</label>
+                <select id="bookAuthor" required>
+                    <option value="">Wybierz autora</option>
+                </select>
+
+                <button type="submit">Zapisz książkę</button>
+                <button type="button" class="secondary-btn" onclick="clearBookForm()">Wyczyść formularz</button>
+            </form>
+
+            <div id="booksList"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
